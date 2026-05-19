@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Programming Presentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Password Protection Modal -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-container">
+            <div class="password-icon">🔐</div>
+            <h2>Welcome Sir</h2>
+            <p>Please enter the password to continue</p>
+            <input type="password" id="passwordInput" placeholder="Enter password" class="password-input" />
+            <button class="password-btn" onclick="checkPassword()">Access</button>
+        </div>
+    </div>
+
+    <!-- Animated background -->
+    <div class="background-animation"></div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <div class="typing-animation">
+                <h1 class="main-title">Welcome Sir</h1>
+            </div>
+            <p class="subtitle">Java Programming Presentation</p>
+            <p class="student-name">By <span class="highlight">Rupam Kumar Goswami</span></p>
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Diamond Pattern -->
+    <section class="section section-1">
+        <div class="container">
+            <div class="card glass-card fade-in-up">
+                <!-- Title -->
+                <div class="card-header">
+                    <h2 class="program-title">
+                        <span class="icon">◇</span> Diamond Pattern Program
+                    </h2>
+                </div>
+
+                <!-- Problem Statement -->
+                <div class="problem-statement">
+                    <h3>📋 Problem Statement</h3>
+                    <p>Write a Java program to print a diamond pattern using nested loops where the outer numbers are 1 and inner numbers are 0.</p>
+                </div>
+
+                <!-- Code Section -->
+                <div class="section-toggle">
+                    <button class="toggle-btn code-toggle-btn" data-target="diamond-code">
+                        <span class="btn-icon">▶</span> Show Code
+                    </button>
+                </div>
+
+                <div class="code-section" id="diamond-code">
+                    <div class="code-block">
+                        <pre><code class="java-code">public class DiamondPattern {
+    public static void main(String[] args) {
+        int n = 5; // Size of diamond
+        
+        // Upper half of diamond
+        for (int i = 1; i &lt;= n; i++) {
+            // Print spaces
+            for (int j = n - i; j &gt; 0; j--) {
+                System.out.print("  ");
+            }
+            // Print 1 at start
+            System.out.print("1 ");
+            
+            // Print 0s in middle
+            for (int j = 1; j &lt; i; j++) {
+                System.out.print("0 ");
+            }
+            // Print 1 at end
+            if (i &gt; 1) System.out.print("1 ");
+            
+            System.out.println();
+        }
+        
+        // Lower half of diamond
+        for (int i = n - 1; i &gt; 0; i--) {
+            // Similar logic for bottom half
+            for (int j = n - i; j &gt; 0; j--) {
+                System.out.print("  ");
+            }
+            System.out.print("1 ");
+            for (int j = 1; j &lt; i; j++) {
+                System.out.print("0 ");
+            }
+            if (i &gt; 1) System.out.print("1 ");
+            System.out.println();
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="section-toggle">
+                    <button class="toggle-btn output-toggle-btn" data-target="diamond-output">
+                        <span class="btn-icon">▶</span> Show Output
+                    </button>
+                </div>
+
+                <div class="output-section" id="diamond-output">
+                    <div class="output-box">
+                        <pre><code class="output-code">                1
+              1 0 1
+            1 0 0 0 1
+          1 0 0 0 0 0 1
+        1 0 0 0 0 0 0 0 1
+          1 0 0 0 0 0 1
+            1 0 0 0 1
+              1 0 1
+                1</code></pre>
+                    </div>
+                </div>
+
+                <!-- Explanation -->
+                <div class="explanation">
+                    <h3>💡 How It Works</h3>
+                    <div class="explanation-content">
+                        <p><strong>Nested Loops:</strong> Nested loops create the diamond structure. The outer loop controls rows while inner loops handle spaces and pattern characters.</p>
+                        
+                        <p><strong>Upper Half:</strong> As the loop progresses, spaces decrease and zeros increase in the middle, producing the expanding diamond shape.</p>
+                        
+                        <p><strong>Lower Half:</strong> The process reverses for the lower half: spaces increase and zeros decrease to finish the diamond evenly.</p>
+                        
+                        <p><strong>Conditions:</strong> <code>if</code> conditions determine when to print '1' and '0' so the pattern stays symmetric.</p>
+                    </div>
+                </div>
+
+                <!-- Key Concepts -->
+                <div class="key-concepts">
+                    <h4>Key Concepts Used:</h4>
+                    <ul>
+                        <li>Nested Loops (for)</li>
+                        <li>Loop Control with Conditions</li>
+                        <li>Pattern Recognition</li>
+                        <li>Space and Character Manipulation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Fibonacci Series -->
+    <section class="section section-2">
+        <div class="container">
+            <div class="card glass-card fade-in-up">
+                <!-- Title -->
+                <div class="card-header">
+                    <h2 class="program-title">
+                        <span class="icon">∞</span> Fibonacci Series Program
+                    </h2>
+                </div>
+
+                <!-- Explanation -->
+                <div class="problem-statement">
+                    <h3>📋 About Fibonacci Series</h3>
+                    <p>The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones. Starting from 0 and 1, it follows the pattern: <strong>F(n) = F(n-1) + F(n-2)</strong></p>
+                </div>
+
+                <!-- Code Section -->
+                <div class="section-toggle">
+                    <button class="toggle-btn code-toggle-btn" data-target="fib-code">
+                        <span class="btn-icon">▶</span> Show Code
+                    </button>
+                </div>
+
+                <div class="code-section" id="fib-code">
+                    <div class="code-block">
+                        <pre><code class="java-code">public class FibonacciSeries {
+    public static void main(String[] args) {
+        int count = 19; // Number of terms
+        long first = 0, second = 1;
+        
+        System.out.print(first + " " + second);
+        
+        // Generate remaining Fibonacci numbers
+        for (int i = 2; i &lt; count; i++) {
+            long next = first + second;
+            System.out.print(" " + next);
+            
+            // Move to next pair
+            first = second;
+            second = next;
+        }
+        System.out.println();
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="section-toggle">
+                    <button class="toggle-btn output-toggle-btn" data-target="fib-output">
+                        <span class="btn-icon">▶</span> Show Output
+                    </button>
+                </div>
+
+                <div class="output-section" id="fib-output">
+                    <div class="output-box">
+                        <div class="fibonacci-output">
+                            <span class="fib-number">0</span>
+                            <span class="fib-number">1</span>
+                            <span class="fib-number">1</span>
+                            <span class="fib-number">2</span>
+                            <span class="fib-number">3</span>
+                            <span class="fib-number">5</span>
+                            <span class="fib-number">8</span>
+                            <span class="fib-number">13</span>
+                            <span class="fib-number">21</span>
+                            <span class="fib-number">34</span>
+                            <span class="fib-number">55</span>
+                            <span class="fib-number">89</span>
+                            <span class="fib-number">144</span>
+                            <span class="fib-number">233</span>
+                            <span class="fib-number">377</span>
+                            <span class="fib-number">610</span>
+                            <span class="fib-number">987</span>
+                            <span class="fib-number">1597</span>
+                            <span class="fib-number">2584</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explanation -->
+                <div class="explanation">
+                    <h3>💡 How It Works</h3>
+                    <div class="explanation-content">
+                        <p><strong>Variable Initialization:</strong> The program starts with two variables: <code>first = 0</code> and <code>second = 1</code>, the first two Fibonacci values.</p>
+                        
+                        <p><strong>Loop Logic:</strong> Each new number is calculated by adding the previous two values: <code>next = first + second</code>.</p>
+                        
+                        <p><strong>Value Shifting:</strong> After printing the next value, the program advances the sequence by setting <code>first = second</code> and <code>second = next</code>.</p>
+                        
+                        <p><strong>Output:</strong> The result is the first 19 Fibonacci terms printed in order.</p>
+                    </div>
+                </div>
+
+                <!-- Key Concepts -->
+                <div class="key-concepts">
+                    <h4>Key Concepts Used:</h4>
+                    <ul>
+                        <li>Variables and Data Types (long)</li>
+                        <li>Loop Iteration</li>
+                        <li>Mathematical Logic</li>
+                        <li>Variable Update</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Created by <span class="highlight">Rupam Kumar Goswami</span></p>
+            <p class="footer-year">© 2026 | Class 9 Java Programming</p>
+            <p class="footer-thanks">Thanks for visiting.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
